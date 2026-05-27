@@ -83,6 +83,7 @@ export async function GET(req: Request) {
       });
 
     let vestingClaimable = 0;
+    let totalUnvested = 0;
 
     for (
       const vestingId
@@ -100,6 +101,27 @@ export async function GET(req: Request) {
       vestingClaimable +=
         Number(claimable) / 1e18;
 
+        const vestingData =
+          await publicClient.readContract({
+              address: VESTING_CONTRACT,
+              abi: vestingAbi,
+              functionName: "getVesting",
+              args: [vestingId],
+          });
+
+      const remainingUnvested =
+          (
+              Number(
+                  (vestingData as any).totalAmount
+              )
+              -
+              Number(
+                  (vestingData as any).claimedAmount
+              )
+          ) / 1e18;
+
+      totalUnvested += remainingUnvested;
+
     }
 
     // ================================
@@ -116,7 +138,8 @@ export async function GET(req: Request) {
 
       stakingClaimable,
       vestingClaimable,
-      totalClaimable
+      totalClaimable,
+      totalUnvested
 
     });
 
