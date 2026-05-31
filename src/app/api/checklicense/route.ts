@@ -41,7 +41,8 @@ export async function GET(req: NextRequest) {
         // =========================
 
         return NextResponse.json({
-            allowed: wixData.allowed === true
+            allowed: wixData.allowed === true,
+            reason: wixData.reason || ""
         });
 
     } catch(error: any) {
