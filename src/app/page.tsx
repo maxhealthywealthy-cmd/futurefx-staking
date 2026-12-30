@@ -27,8 +27,8 @@ import { stakingAbi } from "../contracts/stakingAbi";
 import { tokenAbi } from "../contracts/tokenAbi";
 
   const publicClient = createPublicClient({
-    chain: base,
-    transport: http("https://base-mainnet.g.alchemy.com/v2/D8VsZrtnXxPm5EB9vWnXl"),
+      chain: base,
+      transport: http("https://base-rpc.publicnode.com"),
   });
 
   
